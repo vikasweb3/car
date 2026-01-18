@@ -1,0 +1,144 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple 3D Car Game</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: white;
+      font-family: Arial;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">Use Arrow Keys to Drive</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <script>
+    // Scene
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+
+    // Camera
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 5, 10);
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Light
+    const light = new THREE.DirectionalLight(0xffffff, 1);
+    light.position.set(5, 10, 5);
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+    // Ground
+    const groundGeo = new THREE.PlaneGeometry(100, 100);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x228B22 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    // Car (just a box)
+    const carGeo = new THREE.BoxGeometry(1, 0.5, 2);
+    const carMat = new THREE.MeshStandardMaterial({ color: 0xff0000 });
+    const car = new THREE.Mesh(carGeo, carMat);
+    car.position.y = 0.25;
+    scene.add(car);
+
+    // Controls
+    const keys = {};
+    window.addEventListener("keydown", e => keys[e.key] = true);
+    window.addEventListener("keyup", e => keys[e.key] = false);
+
+    let speed = 0;
+    const maxSpeed = 0.2;
+    const acceleration = 0.005;
+    const turnSpeed = 0.03;
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Forward / backward
+      if (keys["ArrowUp"]) {
+        speed = Math.min(speed + acceleration, maxSpeed);
+      } else if (keys["ArrowDown"]) {
+        speed = Math.max(speed - acceleration, -maxSpeed);
+      } else {
+        speed *= 0.98; // friction
+      }
+
+      // Turn
+      if (keys["ArrowLeft"]) {
+        car.rotation.y += turnSpeed;
+      }
+      if (keys["ArrowRight"]) {
+        car.rotation.y -= turnSpeed;
+      }
+
+      // Move forward in facing direction
+      car.position.x -= Math.sin(car.rotation.y) * speed;
+      car.position.z -= Math.cos(car.rotation.y) * speed;
+
+      // Camera follows car
+      camera.position.x = car.position.x + Math.sin(car.rotation.y) * 6;
+      camera.position.z = car.position.z + Math.cos(car.rotation.y) * 6;
+      camera.position.y = 4;
+      camera.lookAt(car.position);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Resize
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Car Driving</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; }
+    #hud {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      color: white;
+      font-family: Arial;
+      background: rgba(0,0,0,0.6);
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">⬆️⬇️ Accelerate | ⬅️➡️ Turn</div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
+
